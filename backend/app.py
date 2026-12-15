@@ -1,8 +1,10 @@
 
 from flask import Flask, jsonify
 from datetime import datetime, timezone
+import os
 
 app = Flask(__name__)
+
 
 @app.route("/")
 def home():
@@ -12,11 +14,13 @@ def home():
         "status": "online"
     })
 
+
 @app.route("/health")
 def health():
     return jsonify({
         "status": "healthy"
     })
+
 
 @app.route("/deployment")
 def deployment():
@@ -27,7 +31,6 @@ def deployment():
         "last_checked": datetime.now(timezone.utc).isoformat()
     })
 
-import os
 
 if __name__ == "__main__":
     app.run(
